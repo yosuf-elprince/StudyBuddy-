@@ -111,3 +111,40 @@ Yosuf Zoher Eldaor
 
 This project is licensed under the MIT License.
 
+
+## Assignment 3: VPS deployment status
+
+- **Remote rehearsal:** The team used the iximiuz Docker Playground, an expiring Linux VM, to rehearse the Git and Docker steps. The playground is separate from Render and is not the grading endpoint.
+- **Public demo (Render):** [StudyBuddy](https://studybuddy-rw3q.onrender.com/) and [health check](https://studybuddy-rw3q.onrender.com/health.html). Render's Free web service is managed hosting, not the SSH-accessible VPS used for the terminal steps. It may sleep after inactivity, so the first visit can be slower.
+- **VPS production URL for the assignment:** Not yet verified. Do not use the Render demo as evidence that the commands below ran on the public host. The instructor should confirm whether the separate rehearsal and demo are an acceptable alternative.
+
+### Deploy on an approved Ubuntu VPS
+
+Use a Linux VPS you are authorized to administer. Connect to its SSH or browser terminal. If the packages are missing on Ubuntu, install and start them:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y git docker.io curl
+sudo systemctl enable --now docker
+```
+
+Verify Git and Docker Engine on that VPS, then clone and build:
+
+```sh
+git --version
+sudo docker version
+git clone https://github.com/yosuf-elprince/StudyBuddy-.git
+cd StudyBuddy-
+git rev-parse --short HEAD
+sudo docker build -t studybuddy .
+```
+
+Run the image. If the host assigns a different public port, use that port consistently. Allow only the chosen web port in the provider firewall in addition to your authorized administrative access.
+
+```sh
+sudo docker run -d --restart unless-stopped --name studybuddy-app -p 8080:80 studybuddy
+sudo docker ps --filter name=studybuddy-app
+curl -fsS http://127.0.0.1:8080/health.html
+```
+
+Then open the assigned public URL from outside the VPS in a signed-out browser, and verify the dashboard and `/health.html`. The loopback health check is not proof of public access. Keep the Git/Docker, clone, build, running-container and external-browser captures for the same deployment. Add only the approved, privacy-checked captures to `docs/screenshots/`.
