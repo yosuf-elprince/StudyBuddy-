@@ -111,12 +111,16 @@ This project is licensed under the MIT License.
 
 ## Production Deployment (Assignment 3)
 
+نشرت المشروع على Render، وهاي تفاصيل النشر:
+
 - Provider: Render (Free Web Service, Docker runtime)
 - Production URL: https://studybuddy-rw3q.onrender.com/
-- The service builds the repo Dockerfile (multi-stage, nginx:alpine) and serves StudyBuddy on port 80 (PORT=80), health check at /health.html.
-- Note: the free instance sleeps after inactivity; the first request may take about a minute to wake.
+- الخدمة بتبني الـ Dockerfile اللي بالمستودع (multi-stage، nginx:alpine) وبتشغّل StudyBuddy على port 80 (PORT=80)، والـ health check على /health.html.
+- ملاحظة صغيرة: النسخة المجانية بتنام بعد ما تضل فترة بدون استخدام، فأول طلب ممكن ياخد حوالي دقيقة لحد ما تصحى.
 
 ### VPS Deployment
+
+وهاي الخطوات اللي استخدمتها عالترمينال:
 
 ```bash
 git clone https://github.com/yosuf-elprince/StudyBuddy-.git
