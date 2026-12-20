@@ -23,23 +23,29 @@ StudyBuddy is a Single Page Application (SPA) designed to help students organize
 
 ## Project Structure
 
-StudyBuddy\-
 
-├── Dockerfile
-
-├── .dockerignore
-
-├── .gitignore
-
-├── README.md
-
+StudyBuddy-/
+│
+├── .github/
+│   └── workflows/
+│
 ├── docs/
+│   ├── notes.md
+│   └── screenshots/
+│
+├── .dockerignore
+├── .gitignore
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── README.md
+├── app.js
+├── docker-compose.yml
+├── health.html
+├── index.html
+├── resources.json
+└── style.css
 
-│   ├── notes.md
-
-│   └── screenshots/
-
-└── index.html
 
 ## Docker Setup
 
@@ -83,6 +89,9 @@ After running the container:
 2. Verify that the homepage loads correctly.
 3. Verify that all main interface elements are displayed properly.
 4. Confirm that the application is accessible through port 8080.
+
+Assignment Documentation
+This project was containerized using Docker.
 
 ## Documentation
 
